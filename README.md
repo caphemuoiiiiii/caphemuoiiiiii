@@ -3,7 +3,7 @@
 
   <p><code>  >< </code></p>
 
-  <img src="https://komarev.com/ghpvc/?username=caphemuoiiiiii &amp;label=visitors&amp;color=e8a7c2&amp;style=flat-square"
+  <img src="https://komarev.com/ghpvc/?username=caphemuoiiiiii&amp;label=visitors&amp;color=e8a7c2&amp;style=flat-square"
        alt="Profile views">
 
   <p>
