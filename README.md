@@ -12,3 +12,5 @@
     · <a href="mailto:giang@tdhcd.net">mail</a>
   </p>
 </div>
+
+![Pink contribution snake](https://raw.githubusercontent.com/caphemuoiiiiii/caphemuoiiiiii/profile-art/pink-snake.svg)
