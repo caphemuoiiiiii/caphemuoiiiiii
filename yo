@@ -1,0 +1,29 @@
+name: Pink contribution snake
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Generate pink snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/pink-snake.svg?palette=github-dark&color_snake=#ffe2ee&color_dots=#2e252e,#714b62,#a96e90,#e8a7c2,#ffe2ee
+
+      - name: Publish image
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: profile-art
+          build_dir: dist
+          keep_history: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
