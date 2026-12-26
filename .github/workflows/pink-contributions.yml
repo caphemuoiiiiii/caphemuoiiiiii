@@ -1,0 +1,68 @@
+name: pink contributions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: generate pink contribution grid
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks { contributionDays { weekday contributionLevel } }
+                  }
+                }
+              }
+            }' > "$RUNNER_TEMP/calendar.json"
+
+          python3 - "$RUNNER_TEMP/calendar.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          calendar = json.loads(Path(sys.argv[1]).read_text())["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          weeks = calendar["weeks"]
+          colors = {
+              "NONE": "#2e252e",
+              "FIRST_QUARTILE": "#714b62",
+              "SECOND_QUARTILE": "#a96e90",
+              "THIRD_QUARTILE": "#e8a7c2",
+              "FOURTH_QUARTILE": "#ffe2ee",
+          }
+
+          width = 16 * len(weeks) + 8
+          svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 120" width="{width}" height="120">',
+                 '<title>GitHub contributions</title>']
+          for column, week in enumerate(weeks):
+              x = 6 + column * 16
+              for day in week["contributionDays"]:
+                  y = 6 + day["weekday"] * 16
+                  fill = colors[day["contributionLevel"]]
+                  svg.append(f'<rect x="{x}" y="{y}" width="12" height="12" rx="2" fill="{fill}"/>')
+          svg.append("</svg>")
+
+          target = Path("dist/pink-contributions.svg")
+          target.parent.mkdir(exist_ok=True)
+          target.write_text("\n".join(svg) + "\n", encoding="utf-8")
+          PY
+
+      - name: publish contribution grid
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: profile-grid
+          build_dir: dist
+          keep_history: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
