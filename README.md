@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/caphemuoiiiiii?tab=repositories">projects</a>
-    · <a href="[https://www.linkedin.com/in/ngan-giang-le-a7b324442/]">linkedin</a>
+    · <a href="https://www.linkedin.com/in/ngan-giang-le-a7b324442/">linkedin</a>
     · <a href="mailto:giang@tdhcd.net">mail</a>
   </p>
 </div>
