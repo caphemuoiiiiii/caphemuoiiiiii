@@ -1,10 +1,13 @@
 <div align="center">
   <img src="./momon.gif" width="680" alt="Profile banner">
 
+
   <p><code>  >< </code></p>
+
 
   <img src="https://komarev.com/ghpvc/?username=caphemuoiiiiii&amp;label=visitors&amp;color=e8a7c2&amp;style=flat-square"
        alt="Profile views">
+
 
   <p>
     <a href="https://github.com/caphemuoiiiiii?tab=repositories">projects</a>
@@ -13,4 +16,5 @@
   </p>
 </div>
 
-![Pink contribution snake](https://raw.githubusercontent.com/caphemuoiiiiii/caphemuoiiiiii/profile-art/pink-snake.svg)
+
+![pink contribution grid](https://raw.githubusercontent.com/caphemuoiiiiii/caphemuoiiiiii/profile-grid/pink-contributions.svg)
